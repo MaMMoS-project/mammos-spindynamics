@@ -32,7 +32,7 @@
     }
   ],
   "title": "mammos-spindynamics",
-  "description": "Spin dynamics package.",
+  "description": "Atomistic spin-dynamics simulation with UppASD; database of temperature-dependent magnetization.",
   "upload_type": "software",
   "license": "mit",
   "language": "eng",
