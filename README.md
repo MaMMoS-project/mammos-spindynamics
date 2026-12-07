@@ -42,7 +42,7 @@ H. Fangohr et al., Toward a Magnetic Multiscale Modeling Suite (MaMMoS),
 doi: [10.1109/TMAG.2026.3689962](https://doi.org/10.1109/TMAG.2026.3689962).
 
 ```bibtex
-@ARTICLE{mammos2026,
+@article{mammos2026,
   author={Fangohr, Hans and Holt, Samuel J. R. and Lang, Martin and Pathak, Swapneel and Petrocchi, Andrea and Adams, Michael and Hortschitz, Wilfried and Pile, Santa and Vishina, Alena and Nur Hasan, M. and Marchant, Georgia A. and Colnaghi, Timoteo and Winkler, Christina and Winkler, Jonas and Rigaut, William and Devillers, Thibaut and Berre, Pierre Le and Rahi, Camille and Dempsey, Nora M. and Woodcock, Thomas G. and Marek, Andreas and Herper, Heike C. and Schrefl, Thomas},
   journal={IEEE Transactions on Magnetics},
   title={Toward a Magnetic Multiscale Modeling Suite (MaMMoS)},
