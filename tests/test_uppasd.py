@@ -78,8 +78,8 @@ def test_RunData_class(DATA):
         }
     )
     assert info_df.equals(run_data.info())
-    assert me.T(10) == run_data.T
-    assert me.Ms(6834.473593675746) == run_data.Ms
+    assert me.Entity("ThermodynamicTemperature", 10) == run_data.T
+    assert me.Entity("SpontaneousMagnetization", 6834.473593675746) == run_data.Ms
     assert me.Entity("IsochoricHeatCapacity", 0) == run_data.Cv
     assert me.Entity("Energy", 0) == run_data.E
     assert me.Entity("BinderCumulant", 0.512274383) == run_data.U_L
@@ -138,8 +138,8 @@ def test_TemperatureSweepData_class(DATA):
 
     assert sweep_data.get(T=2).out == sweep_dir / "0-run"
 
-    T = me.T([2, 5])
-    Ms = me.Ms([6781.89022085, 6810.43736377])
+    T = me.Entity("ThermodynamicTemperature", [2, 5])
+    Ms = me.Entity("SpontaneousMagnetization", [6781.89022085, 6810.43736377])
     Cv = me.Entity("IsochoricHeatCapacity", [0, 0])
     E = me.Entity("Energy", [0, 0])
     U_L = me.Entity("BinderCumulant", [0.50682319, 0.50969701])
@@ -154,8 +154,8 @@ def test_TemperatureSweepData_output(DATA, tmp_path):
     sweep_data = uppasd.read(DATA / "uppasd" / "0-temperature_sweep")
     sweep_data.save_output(tmp_path)
     collection = me.from_csv(tmp_path / "output.csv")
-    T = me.T([2, 5])
-    Ms = me.Ms([6781.89022085, 6810.43736377])
+    T = me.Entity("ThermodynamicTemperature", [2, 5])
+    Ms = me.Entity("SpontaneousMagnetization", [6781.89022085, 6810.43736377])
     Cv = me.Entity("IsochoricHeatCapacity", [0, 0])
     U_L = me.Entity("BinderCumulant", [0.50682319, 0.50969701])
     E = me.Entity("Energy", [0, 0])
