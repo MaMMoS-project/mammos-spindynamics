@@ -1,6 +1,6 @@
 # mammos-spindynamics
 
-`mammos-spindynamics` provides functionality related to atomistic spindynamics simulations.
+Atomistic spin-dynamics simulation with UppASD; database of temperature-dependent magnetization.
 
 | Description   | Badge                                                                                                                                                                                                                                                                                                                  |
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
