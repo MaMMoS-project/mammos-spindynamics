@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "mammos-spindynamics"
 version = "0.4.0"
-description = "Spin dynamics package."
+description = "Atomistic spin-dynamics simulation with UppASD; database of temperature-dependent magnetization."
 readme = "README.md"
 authors = [
   { name = "Andrea Petrocchi" },
