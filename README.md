@@ -50,7 +50,8 @@ doi: [10.1109/TMAG.2026.3689962](https://doi.org/10.1109/TMAG.2026.3689962).
   volume={62},
   number={10},
   pages={7001606-7001606},
-  doi={10.1109/TMAG.2026.3689962}
+  doi={10.1109/TMAG.2026.3689962},
+  url={https://mammos-project.github.io}
 }
 ```
 
