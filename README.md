@@ -68,7 +68,7 @@ doi: [10.5281/zenodo.15754978](https://doi.org/10.5281/zenodo.15754978).
   year={2025},
   publisher={Zenodo},
   doi={10.5281/zenodo.15754978},
-  url={https://doi.org/10.5281/zenodo.15754978}
+  url={https://github.com/MaMMoS-project/mammos-spindynamics}
 }
 ```
 
