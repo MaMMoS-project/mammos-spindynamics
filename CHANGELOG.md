@@ -6,6 +6,14 @@ This project uses [towncrier](https://towncrier.readthedocs.io/) and the changes
 
 <!-- towncrier release notes start -->
 
+## [mammos-spindynamics 0.5.0](https://github.com/MaMMoS-project/mammos-spindynamics/tree/0.5.0) – 2026-12-07
+
+### Changed
+
+- The `MagnetizationData` class is now a subclass of `mammos_entity.EntityCollection` and not a Pydantic `dataclass` anymore. Therefore the `pydantic` dependency was removed. ([#98](https://github.com/MaMMoS-project/mammos-spindynamics/pull/98))
+- The property `U_binder` for both `RunData` and `TemperatureSweepData` is now called `U_L` and it returns a `mammos_entity.Entity` object with label `BinderCumulant`. ([#110](https://github.com/MaMMoS-project/mammos-spindynamics/pull/110))
+
+
 ## [mammos-spindynamics 0.4.0](https://github.com/MaMMoS-project/mammos-spindynamics/tree/0.4.0) – 2026-03-06
 
 ### Changed
