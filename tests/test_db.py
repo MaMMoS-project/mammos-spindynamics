@@ -43,9 +43,7 @@ def test_Co2Fe2H4_11():
     in the database, so we expect a `LookupError`.
     """
     with pytest.raises(LookupError):
-        get_spontaneous_magnetization(
-            chemical_formula="Co2Fe2H4", space_group_number=11
-        )
+        get_spontaneous_magnetization(chemical_formula="Co2Fe2H4", space_group_number=11)
 
 
 def test_all():
