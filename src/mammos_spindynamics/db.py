@@ -106,9 +106,7 @@ def get_spontaneous_magnetization(
 
     """
     if posfile is not None:
-        table = _load_uppasd_simulation(
-            jfile=jfile, momfile=momfile, posfile=posfile, print_info=print_info
-        )
+        table = _load_uppasd_simulation(jfile=jfile, momfile=momfile, posfile=posfile, print_info=print_info)
     else:
         table = _load_ab_initio_data(
             print_info=print_info,
@@ -142,9 +140,7 @@ class MagnetizationData(me.EntityCollection):
     Contains temperature and spontaneous magnetization data.
     """
 
-    def __init__(
-        self, T: mammos_entity.Entity, Ms: mammos_entity.Entity, description: str = ""
-    ):
+    def __init__(self, T: mammos_entity.Entity, Ms: mammos_entity.Entity, description: str = ""):
         """Create a new `MagneitzationData` collection.
 
         Args:
@@ -157,9 +153,7 @@ class MagnetizationData(me.EntityCollection):
         me._entity.ensure_entity("SpontaneousMagnetization", Ms=Ms)
         super().__init__(description=description, T=T, Ms=Ms)
 
-    def plot(
-        self, ax: matplotlib.axes.Axes | None = None, **kwargs
-    ) -> matplotlib.axes.Axes:
+    def plot(self, ax: matplotlib.axes.Axes | None = None, **kwargs) -> matplotlib.axes.Axes:
         """Plot the spontaneous magnetization data-points."""
         if not ax:
             _, ax = plt.subplots()
@@ -226,10 +220,7 @@ def _parse_jfile(jfile: str | pathlib.Path) -> pandas.DataFrame:
         jlines = ff.readlines()
     try:
         df = pd.DataFrame(
-            [
-                [int(x) for x in li[:-1]] + [float(x) for x in li[-1:]]
-                for li in [line.split() for line in jlines]
-            ],
+            [[int(x) for x in li[:-1]] + [float(x) for x in li[-1:]] for li in [line.split() for line in jlines]],
             columns=[
                 "atom_i",
                 "atom_j",
@@ -333,9 +324,7 @@ def _parse_posfile(posfile: str | pathlib.Path) -> dict:
         ) from None
 
 
-def _check_input_files(
-    dir_i: pathlib.Path, j: pandas.DataFrame, mom: dict, pos: dict
-) -> bool:
+def _check_input_files(dir_i: pathlib.Path, j: pandas.DataFrame, mom: dict, pos: dict) -> bool:
     """Check if UppASD inputs are equivalent to the ones in directory `dir_i`.
 
     The extracted input information `j`, `mom`, and `pos` are compared with the
@@ -352,18 +341,12 @@ def _check_input_files(
         bool: True` if the inputs match almost exactly. `False` otherwise.
 
     """
-    if not (
-        (dir_i / "jfile").is_file()
-        or (dir_i / "momfile").is_file()
-        or (dir_i / "posfile").is_file()
-    ):
+    if not ((dir_i / "jfile").is_file() or (dir_i / "momfile").is_file() or (dir_i / "posfile").is_file()):
         return False
 
     if (dir_i / "jfile").is_file():
         j_i = _parse_jfile(dir_i / "jfile")
-        if not j_i.drop("exchange_energy[mRy]", axis=1).equals(
-            j.drop("exchange_energy[mRy]", axis=1)
-        ):
+        if not j_i.drop("exchange_energy[mRy]", axis=1).equals(j.drop("exchange_energy[mRy]", axis=1)):
             return False
         if not np.allclose(
             j_i["exchange_energy[mRy]"].to_numpy(),
@@ -423,10 +406,7 @@ def _load_ab_initio_data(print_info: bool = False, **kwargs) -> pandas.DataFrame
     if num_results == 0:
         raise LookupError("Requested material not found in database.")
     elif num_results > 1:  # list all possible choice
-        error_string = (
-            "Too many results. Please refine your search.\n"
-            + "Avilable materials based on request:\n"
-        )
+        error_string = "Too many results. Please refine your search.\n" + "Avilable materials based on request:\n"
         for _row, material in df.iterrows():
             error_string += _describe_material(material)
         raise LookupError(error_string)
@@ -471,16 +451,11 @@ def find_materials(**kwargs) -> pandas.DataFrame:
     )
     for key, value in kwargs.items():
         if value is not None:
-            if isinstance(value, u.Quantity):
-                df = df[df[key] == value.to(df[key].unit)]
-            else:
-                df = df[df[key] == value]
+            df = df[df[key] == value.to(df[key].unit)] if isinstance(value, u.Quantity) else df[df[key] == value]
     return df
 
 
-def _describe_material(
-    material: pandas.DataFrame | None = None, chemical_formula: str | None = None
-) -> str:
+def _describe_material(material: pandas.DataFrame | None = None, chemical_formula: str | None = None) -> str:
     """Describe material in a complete way.
 
     This function returns a string listing the properties of the given material.
