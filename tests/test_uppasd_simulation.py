@@ -189,7 +189,7 @@ def test_simulation_run(tmp_path: Path):
         initmag=3,
     )
     assert isinstance(res, uppasd.RunData)
-    assert me.T(70) == res.T
+    assert me.Entity("ThermodynamicTemperature", 70) == res.T
     assert res.Ms.value > 0
     assert (res.out / "uppasd_stdout.txt").is_file()
     assert (res.out / "uppasd_stderr.txt").is_file()
@@ -255,7 +255,7 @@ def test_simulation_run_with_modified_inpsd_dat(tmp_path: Path):
 
     res = sim.run(tmp_path / "my" / "output", ip_mcnstep=100, mcnstep=100, T=10)
     assert isinstance(res, uppasd.RunData)
-    assert me.T(10) == res.T
+    assert me.Entity("ThermodynamicTemperature", 10) == res.T
     assert res.Ms.value > 0
 
     with pytest.warns(UserWarning, match="parameter 'restartfile' is ignored"):
@@ -318,5 +318,5 @@ def test_simulation_run_with_unmodified_inpsd_dat(tmp_path: Path):
     )
     res = sim.run(tmp_path / "simulation-output")
     assert isinstance(res, uppasd.RunData)
-    assert me.T(20) == res.T
+    assert me.Entity("ThermodynamicTemperature", 20) == res.T
     assert res.Ms.value > 0
