@@ -168,9 +168,7 @@ def test_TemperatureSweepData_output(DATA, tmp_path):
 
 def test_TemperatureSweepData_yaml(DATA):
     """Test TemperatureSweepData yaml file."""
-    with open(
-        DATA / "uppasd" / "0-temperature_sweep" / "mammos_spindynamics.yaml"
-    ) as f:
+    with open(DATA / "uppasd" / "0-temperature_sweep" / "mammos_spindynamics.yaml") as f:
         info = yaml.safe_load(f)
     assert info == {
         "metadata": {

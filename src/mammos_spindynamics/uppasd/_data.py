@@ -68,9 +68,7 @@ def read(
             return TemperatureSweepData(out)
         else:
             mode = info["metadata"]["mode"]
-            raise RuntimeError(
-                f"Unable to understand mode: '{mode}' in mammos_spindynamics.yaml. "
-            )
+            raise RuntimeError(f"Unable to understand mode: '{mode}' in mammos_spindynamics.yaml. ")
     else:
         raise RuntimeError(f"mammos_spindynamics.yaml file not found in path: {out}.")
 
@@ -105,11 +103,7 @@ class MammosUppasdData:
 
     def __getitem__(self, idx):
         """Extract i-th run."""
-        runs = [
-            run_dir
-            for run_dir in self.out.iterdir()
-            if re.match(r"\d+-(run|temperature_sweep)$", run_dir.name)
-        ]
+        runs = [run_dir for run_dir in self.out.iterdir() if re.match(r"\d+-(run|temperature_sweep)$", run_dir.name)]
         runs.sort(key=lambda x: int(x.name.split("-")[0]))
         return read(runs[idx])
 
@@ -135,15 +129,9 @@ class MammosUppasdData:
         for key, value in kwargs.items():
             df = df[df[key] == value]
         if len(df) == 0:
-            raise LookupError(
-                f"Requested run not found.\nSelection: {kwargs}\n"
-                f"Available data: {self.info()}"
-            )
+            raise LookupError(f"Requested run not found.\nSelection: {kwargs}\nAvailable data: {self.info()}")
         if len(df) > 1:
-            error_string = (
-                "Too many results. Please refine your search.\n"
-                + "Avilable materials based on request:\n"
-            )
+            error_string = "Too many results. Please refine your search.\n" + "Avilable materials based on request:\n"
             error_string += str(df)
             raise LookupError(error_string)
         return read(self.out / df.iloc[0]["name"])
@@ -305,10 +293,7 @@ class RunData:
             raise RuntimeError(f"Could not find a cumulants.<simid>.out in {self.out}")
         if len(cumulants) > 1:
             # we assume that this will never happen
-            raise RuntimeError(
-                f"Found multiple candidates for cumulants.<simid>.out in {self.out}:\n"
-                f"{cumulants}"
-            )
+            raise RuntimeError(f"Found multiple candidates for cumulants.<simid>.out in {self.out}:\n{cumulants}")
         return cumulants[0]
 
     @property
@@ -327,10 +312,7 @@ class RunData:
             raise RuntimeError(f"Could not find restart.<simid>.out in {self.out}")
         if len(restart_files) > 1:
             # we assume that this will never happen
-            raise RuntimeError(
-                f"Found multiple candidates for restart.<simid>.out in {self.out}:\n"
-                f"{restart_files}"
-            )
+            raise RuntimeError(f"Found multiple candidates for restart.<simid>.out in {self.out}:\n{restart_files}")
         return restart_files[0]
 
     @property
@@ -421,11 +403,7 @@ class TemperatureSweepData:
 
     def __getitem__(self, idx):
         """Extract i-th run."""
-        runs = [
-            run_dir
-            for run_dir in self.out.iterdir()
-            if re.match(r"\d+-run", run_dir.name)
-        ]
+        runs = [run_dir for run_dir in self.out.iterdir() if re.match(r"\d+-run", run_dir.name)]
         runs.sort(key=lambda x: int(x.name.split("-")[0]))
         return read(runs[idx])
 
@@ -458,13 +436,7 @@ class TemperatureSweepData:
         for run in self:
             if run:
                 info_ = {"name": run.out.name}
-                index.append(
-                    int(
-                        run.out.name.replace("-run", "").replace(
-                            "-temperature_sweep", ""
-                        )
-                    )
-                )
+                index.append(int(run.out.name.replace("-run", "").replace("-temperature_sweep", "")))
                 if metadata_keys:
                     metadata_ = {k: run.metadata[k] for k in metadata_keys}
                     info_ = {**info_, **metadata_}
@@ -494,15 +466,9 @@ class TemperatureSweepData:
         for key, val in kwargs.items():
             df = df[df[key] == val]
         if len(df) == 0:
-            raise LookupError(
-                f"Requested run not found.\nSelection: {kwargs}\n"
-                f"Available data: {self.info()}"
-            )
+            raise LookupError(f"Requested run not found.\nSelection: {kwargs}\nAvailable data: {self.info()}")
         if len(df) > 1:
-            error_string = (
-                "Too many results. Please refine your search.\n"
-                + "Avilable materials based on request:\n"
-            )
+            error_string = "Too many results. Please refine your search.\n" + "Avilable materials based on request:\n"
             error_string += str(df)
             raise LookupError(error_string)
         return read(self.out / df.iloc[0]["name"])
@@ -626,7 +592,5 @@ def _parse_inpsd_file(inpsd_file: pathlib.Path | str) -> dict:
             c = np.genfromtxt(StringIO(lines[i + 2]))
             parameters["cell"] = np.vstack((a, b, c))
         if re.match("ncell .*", line):
-            parameters["ncell"] = np.genfromtxt(StringIO(line.removeprefix("ncell")))[
-                :3
-            ]
+            parameters["ncell"] = np.genfromtxt(StringIO(line.removeprefix("ncell")))[:3]
     return parameters

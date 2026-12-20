@@ -60,14 +60,9 @@ def serialize_parameters(parameters: dict[str, Any]) -> dict[str, str]:
 def _serialise_cell(val: Any) -> str:
     cell = np.asanyarray(val)  # captures all shape mismatches
     if cell.dtype not in [int, float]:
-        raise TypeError(
-            f"'cell' elements must be of type int or float, not {cell.dtype}"
-        )
+        raise TypeError(f"'cell' elements must be of type int or float, not {cell.dtype}")
     if cell.shape != (3, 3):
-        raise ValueError(
-            f"'cell' must be a 3x3 matrix or a list of 3 vectors; "
-            f"got incompatible shape '{cell.shape}'"
-        )
+        raise ValueError(f"'cell' must be a 3x3 matrix or a list of 3 vectors; got incompatible shape '{cell.shape}'")
     # additional indentation for lines 2 and 3 to account for 'cell  ' in the
     # first line
     return (
@@ -128,9 +123,7 @@ def _external_file(simulation_parameters: dict[str, Any], key: str) -> Path:
     except KeyError:
         raise AttributeError(f"Missing argument '{key}'.") from None
     if not isinstance(file_path, str | Path):
-        raise ValueError(
-            f"Invalid type for '{key}': must be str or Path, not {type(file_path)}."
-        )
+        raise ValueError(f"Invalid type for '{key}': must be str or Path, not {type(file_path)}.")
     file_path = Path(file_path)
     if not file_path.is_file():
         raise ValueError(f"File '{file_path!s}' passed for '{key}' does not exist.")
@@ -138,9 +131,7 @@ def _external_file(simulation_parameters: dict[str, Any], key: str) -> Path:
     return file_path
 
 
-def preprocess_inpsd(
-    inpsd: Path, simulation_parameters: dict[str, Any]
-) -> tuple[str, dict[str, Path]]:
+def preprocess_inpsd(inpsd: Path, simulation_parameters: dict[str, Any]) -> tuple[str, dict[str, Path]]:
     """Preprocess an existing inpsd.dat file.
 
     Users can overwrite lines in the input file by passing the respective key and a
@@ -202,8 +193,7 @@ def preprocess_inpsd(
                 # value of initmag
                 if file_ in simulation_parameters or (match_ and match_.group(1)):
                     warnings.warn(
-                        "The parameter 'restartfile' is ignored for initmag!=4, got"
-                        f" initmag {init_mag.group(1)}.",
+                        f"The parameter 'restartfile' is ignored for initmag!=4, got initmag {init_mag.group(1)}.",
                         stacklevel=3,
                     )
                 continue

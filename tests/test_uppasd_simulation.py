@@ -12,10 +12,7 @@ from mammos_spindynamics.uppasd import _inpsd, _simulation
 
 
 def test_serialise_cell():
-    assert (
-        _inpsd._serialise_cell([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
-        == "1 2 3\n      4 5 6\n      7 8 9"
-    )
+    assert _inpsd._serialise_cell([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == "1 2 3\n      4 5 6\n      7 8 9"
     assert (
         _inpsd._serialise_cell([[1.0, 2, 3], [4, 5, 6], [7, 8, 9]])
         == "1.0 2.0 3.0\n      4.0 5.0 6.0\n      7.0 8.0 9.0"
@@ -84,9 +81,7 @@ def test_create_run_dir(tmp_path: Path):
     with pytest.raises(RuntimeError):
         path, index = _simulation._create_run_dir(tmp_path / "a_file")
 
-    path, index = _simulation._create_run_dir(
-        tmp_path / "out2", mode="temperature_sweep"
-    )
+    path, index = _simulation._create_run_dir(tmp_path / "out2", mode="temperature_sweep")
     assert path == tmp_path / "out2" / "0-temperature_sweep"
     assert index == 0
 

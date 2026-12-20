@@ -60,9 +60,7 @@ class Simulation:
         """UppASD inpsd parameters that can be passed without a custom inpsd file."""
         return set(
             key
-            for _text, key, _format_spec, _conversion in string.Formatter().parse(
-                INP_FILE_TEMPLATE
-            )
+            for _text, key, _format_spec, _conversion in string.Formatter().parse(INP_FILE_TEMPLATE)
             if key is not None and key not in ["restartfile_line"]
         )
 
@@ -70,16 +68,10 @@ class Simulation:
     @staticmethod
     def required_parameters(self):
         """UppASD inpsd parameters that must be passed without a custom inpsd file."""
-        return set(
-            key
-            for key in self.allowed_parameters
-            if key not in DEFAULT_SIMULATION_PARAMETERS
-        )
+        return set(key for key in self.allowed_parameters if key not in DEFAULT_SIMULATION_PARAMETERS)
 
     def __repr__(self):
-        args = "".join(
-            f"    {key}={val!r},\n" for key, val in self._defined_parameters().items()
-        )
+        args = "".join(f"    {key}={val!r},\n" for key, val in self._defined_parameters().items())
         inpsd = f"    inpsd={self._inpsd},\n" if self._inpsd else ""
         return f"{self.__class__.__name__}(\n{inpsd}{args})"
 
@@ -129,22 +121,15 @@ class Simulation:
         if T := simulation_parameters.pop("T", None):
             # convenience for the user: set both ip_temp and temp to the same value
             if "ip_temp" in simulation_parameters or "temp" in simulation_parameters:
-                raise ValueError(
-                    "Parameter 'T' cannot be used simultaneously with parameters"
-                    " '(temp, ip_temp)'"
-                )
+                raise ValueError("Parameter 'T' cannot be used simultaneously with parameters '(temp, ip_temp)'")
             simulation_parameters["ip_temp"] = T
             simulation_parameters["temp"] = T
 
         if self._inpsd:
             return preprocess_inpsd(Path(self._inpsd), simulation_parameters)
         else:
-            if missing_parameters := self.required_parameters - set(
-                simulation_parameters.keys()
-            ):
-                raise RuntimeError(
-                    f"The following parameters are missing: {missing_parameters}"
-                )
+            if missing_parameters := self.required_parameters - set(simulation_parameters.keys()):
+                raise RuntimeError(f"The following parameters are missing: {missing_parameters}")
             return create_input_files(simulation_parameters)
 
     def run(
@@ -214,9 +199,7 @@ class Simulation:
             print(f"Running UppASD in {run_path!s} ...", end=" ")
         _run_simulation(run_path, uppasd_executable)
         time_end = datetime.datetime.now().isoformat(timespec="seconds")
-        time_elapsed = datetime.datetime.fromisoformat(
-            time_end
-        ) - datetime.datetime.fromisoformat(time_start)
+        time_elapsed = datetime.datetime.fromisoformat(time_end) - datetime.datetime.fromisoformat(time_start)
 
         if verbosity == 1:
             print(f"simulation finished, took {time_elapsed!s}")
@@ -291,9 +274,7 @@ class Simulation:
             yaml.dump(metadata, f)
 
         if verbosity >= 1:
-            print(
-                f"Running simulations for {len(Ts)} different temperatures:\n    {Ts!s}"
-            )
+            print(f"Running simulations for {len(Ts)} different temperatures:\n    {Ts!s}")
 
         # run first simulation with default options; later simulations optionally with
         # restarting from previous
@@ -332,9 +313,7 @@ def _create_run_dir(base: Path, mode="run") -> tuple[Path, int]:
     the next index.
     """
     if mode not in ["run", "temperature_sweep"]:
-        raise ValueError(
-            f"Mode {mode} not supported, must be 'run' or 'temperature_sweep'"
-        )
+        raise ValueError(f"Mode {mode} not supported, must be 'run' or 'temperature_sweep'")
 
     if not base.exists():
         base.mkdir(parents=True)
@@ -346,9 +325,7 @@ def _create_run_dir(base: Path, mode="run") -> tuple[Path, int]:
             yaml.dump({"metadata": {"mode": "mammos_uppasd_data"}}, f)
 
     run_indices = [
-        int(p.name.split("-")[0])
-        for p in base.iterdir()
-        if re.match(r"^\d+-(run|temperature_sweep)$", p.name)
+        int(p.name.split("-")[0]) for p in base.iterdir() if re.match(r"^\d+-(run|temperature_sweep)$", p.name)
     ]
     next_index = max(run_indices) + 1 if run_indices else 0
 
@@ -384,9 +361,7 @@ def _find_executable(uppasd_executable: str) -> Path:
     """Find executable with given name in PATH."""
     exe = shutil.which(uppasd_executable)
     if not exe:
-        raise RuntimeError(
-            f"Could not find UppASD executable with name '{uppasd_executable}' in PATH"
-        )
+        raise RuntimeError(f"Could not find UppASD executable with name '{uppasd_executable}' in PATH")
     return Path(exe).resolve()
 
 
@@ -415,8 +390,7 @@ def _run_simulation(run_dir: Path, uppasd_executable: str):
 
     if "ERROR" in res.stdout:
         warnings.warn(
-            "UppASD output contains ERROR lines, simulation likely failed:\n"
-            + res.stdout,
+            "UppASD output contains ERROR lines, simulation likely failed:\n" + res.stdout,
             stacklevel=3,
         )
 
@@ -424,9 +398,7 @@ def _run_simulation(run_dir: Path, uppasd_executable: str):
     (run_dir / "uppasd_stderr.txt").write_text(res.stderr)
 
 
-def _update_metadata_file(
-    run_path: Path, time_start: str, time_end: str, time_elapsed: str
-) -> None:
+def _update_metadata_file(run_path: Path, time_start: str, time_end: str, time_elapsed: str) -> None:
     """Update ``mammos_spindynamics.yaml`` metadata file.
 
     Inserts:
